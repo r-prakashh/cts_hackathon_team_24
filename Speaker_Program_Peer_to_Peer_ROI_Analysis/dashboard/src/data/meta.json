@@ -1,0 +1,1 @@
+{"generatedNote":"Precomputed from local did_results_*.csv and hcp-final.csv, plus did_roi_summary_*.csv / did_roi_results_*.csv fetched from S3","methods":["rule_based","nnm"],"valuePerRxClaim":150,"hasHcpDirectory":true,"s3Source":"s3://sabarish-cts-hackathon/analytical-data/did_roi_output/"}

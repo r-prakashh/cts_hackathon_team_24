@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ROI Analysis — Executive Summary | PharmaROI Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Serif:wght@600;700&amp;family=Public+Sans:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-container": "#00bacd",
+                "surface-container-low": "#171c22",
+                "on-tertiary-container": "#4e3d00",
+                "primary-container": "#4d93e5",
+                "background": "#0f141a",
+                "on-surface": "#dee3eb",
+                "on-tertiary-fixed-variant": "#574500",
+                "surface-container-highest": "#30353c",
+                "outline": "#8b919d",
+                "accent-teal": "#26C6DA",
+                "inverse-on-surface": "#2c3137",
+                "tertiary": "#e9c349",
+                "on-error": "#690005",
+                "surface-container-high": "#252a31",
+                "on-primary-fixed-variant": "#004883",
+                "on-primary-container": "#002a51",
+                "surface-bright": "#252E38",
+                "error-container": "#93000a",
+                "surface-container": "#1A2129",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#ffe088",
+                "on-secondary": "#00363d",
+                "on-secondary-fixed-variant": "#004f58",
+                "surface-dim": "#0f141a",
+                "primary": "#a4c9ff",
+                "surface-base": "#0F141A",
+                "secondary-fixed-dim": "#45d8ed",
+                "secondary-fixed": "#98f0ff",
+                "archival-gold": "#D4AF37",
+                "primary-fixed": "#d4e3ff",
+                "surface-container-lowest": "#0a0f14",
+                "tertiary-container": "#cca72f",
+                "on-secondary-container": "#00444d",
+                "surface": "#0f141a",
+                "primary-fixed-dim": "#a4c9ff",
+                "on-primary-fixed": "#001c39",
+                "inverse-primary": "#0060ac",
+                "on-background": "#dee3eb",
+                "on-tertiary-fixed": "#241a00",
+                "tertiary-fixed-dim": "#e9c349",
+                "surface-tint": "#a4c9ff",
+                "on-tertiary": "#3c2f00",
+                "accent-orange": "#FF8A65",
+                "inverse-surface": "#dee3eb",
+                "on-secondary-fixed": "#001f24",
+                "on-primary": "#00315d",
+                "error": "#ffb4ab",
+                "surface-variant": "#30353c",
+                "outline-variant": "#414751",
+                "on-surface-variant": "#c1c7d3",
+                "secondary": "#45d8ed"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "unit": "8px",
+                "margin-mobile": "16px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1280px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Noto Serif"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Public Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Noto Serif"
+                ],
+                "headline-lg": [
+                        "Noto Serif"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "56px",
+                        {
+                                "lineHeight": "64px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container bg-surface-base">
+<!-- TopNavBar -->
+<nav class="bg-surface/85 backdrop-blur-xl shadow-sm fixed top-0 w-full z-50 border-b border-white/10 flex justify-between items-center px-margin-desktop h-20 bg-surface-container-lowest">
+<div class="flex items-center gap-8">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight">PharmaROI Insight</div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex gap-6 pt-2 font-body-md text-body-md">
+<a class="text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Overview</a>
+<a class="text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Match Comparison</a>
+<a class="text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Event Performance</a>
+<a class="text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Rx Impact</a>
+<a aria-current="page" class="text-primary font-bold border-b-2 border-primary pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">ROI Analysis</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search on Right (Implicitly handled by spacing) -->
+<div class="relative hidden lg:block">
+<input class="bg-surface-bright border border-white/10 text-on-surface rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-primary/50 font-body-md w-64" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+</div>
+<button aria-label="notifications" class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="settings" class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-high border border-white/10 overflow-hidden ml-2 cursor-pointer">
+<img alt="Executive User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an executive user, sharply dressed in a modern corporate setting. The lighting is sophisticated and moody, fitting an upscale dark-mode application aesthetic. High contrast, clean background, 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ8Oe6Zy84P0IcP32c7HJ5PDe8K_SSj9ZH4LBZ8MeZoZD7xdFmhR2KdHlym_MVazP68bTqjc8OQVc2n7cDy1B39PvB4iL0jxqPw_Q5SdTZ_8e8KCSRm0yfenWIZgjm2VIjI5xLDdaDBaBzXXtiYrn7EIi5g4coqTLylvVdZsS10f8XyFH5gyaT_BNm-FgheNZ-rqRf9thxOYcp0PYdMHUhhmcXRLBMcmfo3zabaxFNmyB06AvLIitQHg"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar & Main Content Container -->
+<div class="flex pt-20 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-surface-container text-primary font-label-md text-label-md font-headline-lg text-headline-lg fixed left-0 top-20 h-[calc(100vh-80px)] w-64 border-r border-white/5 flex flex-col py-gutter gap-4 z-40 overflow-y-auto bg-surface-container-low">
+<!-- Header section of side nav -->
+<div class="px-6 pb-4 border-b border-white/5">
+<div class="flex items-center gap-3 mb-2">
+<div class="h-8 w-8 rounded-full bg-surface-bright overflow-hidden">
+<img alt="Filter Console" class="w-full h-full object-cover" data-alt="A stylized geometric icon representing a filter console, rendered in metallic gold and icy blue against a dark, minimalist background. Abstract and high-end, 3d rendered style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKzN_BH1TsKCYlhBFTndEEkL8eQdACKDwi9dy8hQzU8unRp_SA1rshfVyQMMi-qe8odn-mJrMoyazn9medgvHMIXfe_PUpn_ENw4KWhIaDYlxXqrkt03zqrGsoP-c93a66yFSVsbeAdWYTqHzp3D5PvW8mzGiJoxwnHQ5HYPy4BDcKkqA5FB2vDtXZ9fqVkF42no7DvcsUPwwl9wnTMoA2uSF-QnXGy2c0AGrzDJ9ftK0uixF0fu1P7A"/>
+</div>
+<div class="font-headline-lg text-lg text-on-surface truncate">Advanced Filters</div>
+</div>
+<div class="font-body-md text-xs text-on-surface-variant">Pharma Analytics Suite</div>
+</div>
+<!-- Tabs -->
+<div class="flex-1 flex flex-col gap-1 px-4 mt-4">
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">public</span>
+<span class="">Region</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">event_note</span>
+<span class="">Event Type</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="">Time Period</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">record_voice_over</span>
+<span class="">Speaker</span>
+</button>
+</div>
+<!-- CTA -->
+<div class="px-6 py-4">
+<button class="w-full py-2 px-4 rounded-lg bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity">
+                    Apply Filters
+                </button>
+</div>
+<!-- Footer Tabs -->
+<div class="border-t border-white/5 pt-4 px-4 flex flex-col gap-1 pb-6">
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">download</span>
+<span class="">Export Report</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright rounded-lg mx-2 hover:bg-surface-bright transition-all scale-95 active:scale-90 w-full text-left font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+<span class="">Archive</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 p-margin-mobile md:p-margin-desktop overflow-y-auto w-full max-w-container-max mx-auto h-full">
+<!-- Page Header -->
+<header class="mb-gutter flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">ROI Analysis <span class="text-on-surface-variant font-light">— Executive Summary</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Comparative evaluation of model efficacy against baseline spend.</p>
+</div>
+<div class="hidden lg:flex gap-3">
+<div class="bg-tertiary/20 text-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full border border-tertiary/30 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">verified</span>
+                        Verified Data
+                    </div>
+<div class="bg-surface-bright text-on-surface font-label-md text-label-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">calendar_today</span>
+                        Q3 2023
+                    </div>
+</div>
+</header>
+<!-- Top Summary Cards (Glassmorphism/Minimalist) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-gutter">
+<!-- Card 1: Rule-Based Model -->
+<div class="bg-surface-container rounded-xl p-6 relative overflow-hidden group hover:bg-surface-container-high transition-colors duration-300 border border-white/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-10 -mt-10 group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-lg text-xl text-on-surface-variant">Rule-Based Model</h2>
+<span class="material-symbols-outlined text-on-surface-variant">architecture</span>
+</div>
+<div class="flex items-baseline gap-4 mb-2">
+<span class="font-display-lg text-4xl text-on-surface">3.2x</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Return</span>
+</div>
+<p class="font-label-md text-label-md text-outline">BASELINE PERFORMANCE</p>
+</div>
+<!-- Card 2: Nearest Neighbor (Recommended) -->
+<div class="rounded-xl p-6 relative overflow-hidden group border border-tertiary/20 shadow-[inset_0_0_20px_rgba(204,167,47,0.05)] bg-surface-container">
+<div class="absolute top-0 right-0 w-48 h-48 bg-tertiary/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-tertiary/20 transition-colors"></div>
+<div class="absolute top-4 right-4 bg-tertiary/20 text-tertiary-container font-label-md text-label-md px-2 py-0.5 rounded border border-tertiary/30">
+                        RECOMMENDED
+                    </div>
+<div class="flex justify-between items-start mb-4 mt-2">
+<h2 class="font-headline-lg text-xl text-tertiary-container">Nearest Neighbor</h2>
+<span class="material-symbols-outlined text-tertiary-container">hub</span>
+</div>
+<div class="flex items-baseline gap-4 mb-2">
+<span class="font-display-lg text-4xl text-on-surface font-bold">4.8x</span>
+<span class="font-body-md text-body-md text-secondary">Return (+50%)</span>
+</div>
+<p class="font-label-md text-label-md text-outline">AI-OPTIMIZED TRAJECTORY</p>
+</div>
+</section>
+<!-- Main Interactive Area: Cost-to-Impact Flow (Bento Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-gutter h-[500px]">
+<!-- Sankey Diagram Placeholder (The focal point) -->
+<div class="lg:col-span-2 bg-surface-container rounded-xl p-6 border border-white/5 relative overflow-hidden flex flex-col bg-surface-container-low">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-2xl text-on-surface">Cost-to-Impact Flow</h3>
+<div class="flex gap-2">
+<button class="bg-surface-bright px-3 py-1 rounded text-on-surface-variant font-label-md hover:text-on-surface border border-white/5">Spend</button>
+<button class="bg-surface-bright px-3 py-1 rounded text-on-surface-variant font-label-md hover:text-on-surface border border-white/5">Engagement</button>
+</div>
+</div>
+<!-- Abstract Representation of Sankey / Flow in dark mode -->
+<div class="flex-1 relative w-full rounded-lg overflow-hidden border border-white/5 bg-surface-base flex items-center justify-center group cursor-pointer">
+<!-- We use a placeholder image designed to look like a glowing sankey diagram for deep research -->
+<div class="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700" data-alt="A highly complex, glowing data visualization showing flow lines (like a Sankey diagram) from left to right. The background is a very dark, sophisticated slate gray. The flow lines are luminous gradients of ice blue (primary) and archival gold (tertiary), intersecting and diverging. High-end financial or scientific analytical aesthetic. 8k resolution, crisp vector-style glow." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoRb4s3_D047aqdGtJ-bMtlS8B-3FH6jhcsWbR5lOSiBeRYK82pjQgxRe7h0wHmCb3UJmMumowBF6uESkLml8lEaJOX_osrGJgV_Mmnc_I4EKLLjf80AABcw4o2SNSSYSrRCKEUwg1yZukz28lLPuCA6kuQJjWcCDlD89W2faoj5z-w9-cAM0Zi2idKD1neiyFzugS1DAsEC4_uvMCk87UxiHKejcDb95lmo6G98e9OkJuZue9tIv3sA')"></div>
+<!-- Overlay interactive elements -->
+<div class="relative z-10 w-full h-full flex justify-between px-8 py-12 pointer-events-none">
+<!-- Left Column: Inputs -->
+<div class="flex flex-col justify-between h-full w-48 gap-4">
+<div class="bg-surface/80 backdrop-blur border border-white/10 p-3 rounded-lg flex justify-between items-center shadow-lg pointer-events-auto hover:bg-surface-bright transition-colors">
+<span class="font-label-md text-on-surface-variant">Direct Mail</span>
+<span class="font-body-md text-on-surface">$1.2M</span>
+</div>
+<div class="bg-surface/80 backdrop-blur border border-white/10 p-3 rounded-lg flex justify-between items-center shadow-lg pointer-events-auto hover:bg-surface-bright transition-colors">
+<span class="font-label-md text-on-surface-variant">Digital Ads</span>
+<span class="font-body-md text-on-surface">$2.4M</span>
+</div>
+<div class="bg-surface/80 backdrop-blur border border-white/10 p-3 rounded-lg flex justify-between items-center shadow-lg pointer-events-auto hover:bg-surface-bright transition-colors">
+<span class="font-label-md text-on-surface-variant">Symposia</span>
+<span class="font-body-md text-on-surface">$3.1M</span>
+</div>
+</div>
+<!-- Right Column: Outcomes -->
+<div class="flex flex-col justify-center h-full w-48 gap-8">
+<div class="bg-primary/10 backdrop-blur border border-primary/30 p-4 rounded-lg flex flex-col shadow-lg pointer-events-auto hover:bg-primary/20 transition-colors">
+<span class="font-label-md text-primary mb-1">New Rx Written</span>
+<span class="font-headline-lg text-on-surface text-xl">42,500</span>
+</div>
+<div class="bg-tertiary/10 backdrop-blur border border-tertiary/30 p-4 rounded-lg flex flex-col shadow-lg pointer-events-auto hover:bg-tertiary/20 transition-colors">
+<span class="font-label-md text-tertiary mb-1">Refill Persistence</span>
+<span class="font-headline-lg text-on-surface text-xl">+18.4%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Detail Pane (Right side bento box) -->
+<div class="bg-surface-container rounded-xl p-6 border border-white/5 flex flex-col gap-6 bg-surface-container-low">
+<div>
+<h3 class="font-headline-lg text-xl text-on-surface mb-1">Flow Mechanics</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Analysis of primary conversion pathways highlighting the efficiency of digital channels in driving first-time prescriptions.</p>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<!-- Mini data points -->
+<div class="border-l-2 border-primary pl-4 py-1">
+<div class="font-label-md text-outline mb-1">HIGHEST CONVERSION NODE</div>
+<div class="font-body-lg text-on-surface">Digital Ads → Symposia</div>
+<div class="font-label-md text-secondary mt-1">14% Conversion Rate</div>
+</div>
+<div class="border-l-2 border-tertiary/50 pl-4 py-1">
+<div class="font-label-md text-outline mb-1">RECOMMENDED SHIFT</div>
+<div class="font-body-lg text-on-surface">Reallocate $500k to Digital</div>
+<div class="font-label-md text-tertiary mt-1">Estimated ROI: 5.1x</div>
+</div>
+</div>
+<button class="w-full py-3 px-4 rounded-lg border border-outline hover:border-on-surface text-on-surface font-label-md text-label-md transition-all flex items-center justify-center gap-2">
+<span class="">Export Node Data</span>
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+</button>
+</div>
+</section>
+<!-- Event Performance Breakdown List -->
+<section class="bg-surface-container rounded-xl p-6 border border-white/5 mb-gutter">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-2xl text-on-surface">Top Performers by Event Type</h3>
+<button class="text-primary font-label-md hover:underline">View Full Analysis</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-bright rounded-lg border border-white/5 hover:border-white/10 transition-colors">
+<div class="flex flex-col w-1/3">
+<span class="font-headline-lg text-lg text-on-surface">Symposia</span>
+<span class="font-body-md text-sm text-on-surface-variant">High Engagement Node</span>
+</div>
+<div class="flex-1 px-8 flex items-center gap-4">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 85%;"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-16 text-right">85k Vol</span>
+</div>
+<div class="w-32 text-right">
+<div class="font-headline-lg text-xl text-tertiary-container">5.2x</div>
+<div class="font-label-md text-on-surface-variant">ROI</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-bright rounded-lg border border-white/5 hover:border-white/10 transition-colors">
+<div class="flex flex-col w-1/3">
+<span class="font-headline-lg text-lg text-on-surface">Webinars</span>
+<span class="font-body-md text-sm text-on-surface-variant">Scale Driver</span>
+</div>
+<div class="flex-1 px-8 flex items-center gap-4">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%;"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-16 text-right">65k Vol</span>
+</div>
+<div class="w-32 text-right">
+<div class="font-headline-lg text-xl text-tertiary-container">3.8x</div>
+<div class="font-label-md text-on-surface-variant">ROI</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 bg-surface-bright rounded-lg border border-white/5 hover:border-white/10 transition-colors">
+<div class="flex flex-col w-1/3">
+<span class="font-headline-lg text-lg text-on-surface">Roundtables</span>
+<span class="font-body-md text-sm text-on-surface-variant">Niche Influence</span>
+</div>
+<div class="flex-1 px-8 flex items-center gap-4">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 30%;"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-16 text-right">30k Vol</span>
+</div>
+<div class="w-32 text-right">
+<div class="font-headline-lg text-xl text-tertiary-container">4.1x</div>
+<div class="font-label-md text-on-surface-variant">ROI</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Area: Revenue Contribution Breakdown -->
+<section class="bg-surface-container rounded-xl p-6 border border-white/5 mb-12">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-2xl text-on-surface">Revenue Contribution Breakdown</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">more_horiz</span>
+</div>
+<!-- Abstract Treemap/Grid Representation using CSS Grid -->
+<div class="grid grid-cols-4 grid-rows-2 gap-3 h-64 rounded-lg overflow-hidden">
+<!-- Largest block -->
+<div class="col-span-2 row-span-2 bg-surface-bright hover:bg-surface-container-highest transition-colors border border-white/5 p-4 flex flex-col justify-between group cursor-pointer">
+<div class="flex justify-between items-start w-full">
+<span class="font-label-md text-on-surface-variant group-hover:text-primary transition-colors">Cardiology Portfolio</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+<div>
+<div class="font-headline-lg text-3xl text-on-surface mb-1">$14.2M</div>
+<div class="font-label-md text-secondary">+4.2% vs Baseline</div>
+</div>
+</div>
+<!-- Medium blocks -->
+<div class="col-span-1 row-span-2 bg-surface-bright hover:bg-surface-container-highest transition-colors border border-white/5 p-4 flex flex-col justify-between group cursor-pointer">
+<div class="font-label-md text-on-surface-variant group-hover:text-primary transition-colors">Neurology Line</div>
+<div>
+<div class="font-headline-lg text-xl text-on-surface mb-1">$8.1M</div>
+<div class="font-label-md text-secondary">+1.8%</div>
+</div>
+</div>
+<!-- Smaller blocks -->
+<div class="col-span-1 row-span-1 bg-surface-bright hover:bg-surface-container-highest transition-colors border border-white/5 p-3 flex flex-col justify-between group cursor-pointer">
+<div class="font-label-md text-on-surface-variant text-[10px] truncate group-hover:text-primary transition-colors">Oncology Div</div>
+<div class="font-headline-lg text-lg text-on-surface">$4.5M</div>
+</div>
+<div class="col-span-1 row-span-1 bg-surface-base hover:bg-surface-container-highest transition-colors border border-white/5 p-3 flex flex-col justify-between group cursor-pointer">
+<div class="font-label-md text-on-surface-variant text-[10px] truncate group-hover:text-primary transition-colors">Immunology</div>
+<div class="font-headline-lg text-lg text-on-surface-variant">$2.1M</div>
+</div>
+</div>
+</section>
+<!-- Bottom spacer for scrolling -->
+<div class="h-8"></div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-background: #0f141a;
+  --color-surface: #0f141a;
+  --color-surface-base: #0f141a;
+  --color-surface-dim: #0f141a;
+  --color-surface-bright: #252e38;
+  --color-surface-container-lowest: #0a0f14;
+  --color-surface-container-low: #171c22;
+  --color-surface-container: #1a2129;
+  --color-surface-container-high: #252a31;
+  --color-surface-container-highest: #30353c;
+  --color-surface-variant: #30353c;
+
+  /* On-surface text */
+  --color-on-background: #dee3eb;
+  --color-on-surface: #dee3eb;
+  --color-on-surface-variant: #c1c7d3;
+  --color-outline: #8b919d;
+  --color-outline-variant: #414751;
+
+  /* Primary (icy blue) */
+  --color-primary: #a4c9ff;
+  --color-on-primary: #00315d;
+  --color-primary-container: #4d93e5;
+  --color-on-primary-container: #002a51;
+
+  /* Secondary (teal/cyan) */
+  --color-secondary: #45d8ed;
+  --color-on-secondary: #00363d;
+  --color-secondary-container: #00bacd;
+  --color-on-secondary-container: #00444d;
+
+  /* Tertiary (archival gold) */
+  --color-tertiary: #e9c349;
+  --color-on-tertiary: #3c2f00;
+  --color-tertiary-container: #cca72f;
+  --color-on-tertiary-container: #4e3d00;
+  --color-archival-gold: #d4af37;
+
+  /* Accents */
+  --color-accent-teal: #26c6da;
+  --color-accent-orange: #ff8a65;
+
+  /* Status */
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-success: #45d8ed;
+
+  /* Fonts */
+  --font-display: "Noto Serif", ui-serif, Georgia, serif;
+  --font-headline: "Noto Serif", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing */
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 64px;
+
+  /* Radii */
+  --radius-card: 0.75rem;
+
+  /* Chart-only tokens (referenced directly in recharts SVG props) */
+  --color-grid-line: rgba(255, 255, 255, 0.06);
+  --color-hover-overlay: rgba(255, 255, 255, 0.03);
+  --color-cursor-line: rgba(255, 255, 255, 0.2);
+}
+
+/* Light theme — explicit opt-in via [data-theme="light"] on <html>. Dark theme
+   (defined in @theme above) stays the default and is untouched. */
+:root[data-theme="light"] {
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-base: #ffffff;
+  --color-surface-dim: #ffffff;
+  --color-surface-bright: #eef3f7;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7fafc;
+  --color-surface-container: #f0f4f8;
+  --color-surface-container-high: #e4ebf1;
+  --color-surface-container-highest: #d6e1ea;
+  --color-surface-variant: #e4ebf1;
+
+  --color-on-background: #16232b;
+  --color-on-surface: #16232b;
+  --color-on-surface-variant: #4f6270;
+  --color-outline: #87a4b5;
+  --color-outline-variant: #d3dee6;
+
+  --color-primary: #25435d;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #4c6c81;
+  --color-on-primary-container: #ffffff;
+
+  --color-secondary: #11586b;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #59acb7;
+  --color-on-secondary-container: #06333d;
+
+  --color-tertiary: #9a6a0a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #f3e0b8;
+  --color-on-tertiary-container: #6b4a05;
+  --color-archival-gold: #9a6a0a;
+
+  --color-accent-teal: #3f9aa6;
+  --color-accent-orange: #c4622e;
+
+  --color-error: #7d0018;
+  --color-on-error: #ffffff;
+  --color-error-container: #f6d8dc;
+  --color-on-error-container: #5a0012;
+  --color-success: #11586b;
+
+  --color-grid-line: rgba(22, 35, 43, 0.08);
+  --color-hover-overlay: rgba(22, 35, 43, 0.03);
+  --color-cursor-line: rgba(22, 35, 43, 0.15);
+}
+
+:root[data-theme="light"] .glass-panel {
+  background: color-mix(in srgb, var(--color-surface-container) 85%, transparent);
+  border: 1px solid rgba(22, 35, 43, 0.08);
+}
+
+/* Hairline overlays: the dark theme's design was built on white/N opacity
+   utilities directly against a near-black surface. Rather than rewiring every
+   component to a variable-based border utility, repoint those exact classes
+   to a readable hairline in light mode so the dark theme is untouched. */
+:root[data-theme="light"] .border-white\/5,
+:root[data-theme="light"] .border-white\/10,
+:root[data-theme="light"] .hover\:border-white\/10:hover {
+  border-color: rgba(22, 35, 43, 0.1);
+}
+:root[data-theme="light"] .bg-white\/5,
+:root[data-theme="light"] .hover\:bg-white\/5:hover {
+  background-color: rgba(22, 35, 43, 0.04);
+}
+:root[data-theme="light"] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(22, 35, 43, 0.08);
+}
+:root[data-theme="light"] .from-white\/10 {
+  --tw-gradient-from: rgba(22, 35, 43, 0.08) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(22, 35, 43, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary-container) 60%, transparent);
+    color: var(--color-on-primary-container);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-surface-container) 70%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-surface-container-highest);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in-up 0.5s ease-out both;
+}

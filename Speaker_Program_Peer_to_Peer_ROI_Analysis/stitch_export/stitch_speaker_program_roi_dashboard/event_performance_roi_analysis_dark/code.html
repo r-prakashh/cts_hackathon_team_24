@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Performance — ROI Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600;700&amp;family=Public+Sans:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2c3137",
+                        "tertiary-container": "#cca72f",
+                        "primary": "#a4c9ff",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "archival-gold": "#D4AF37",
+                        "outline-variant": "#414751",
+                        "surface": "#0f141a",
+                        "tertiary": "#e9c349",
+                        "accent-orange": "#FF8A65",
+                        "on-primary-fixed-variant": "#004883",
+                        "accent-teal": "#26C6DA",
+                        "surface-dim": "#0f141a",
+                        "on-background": "#dee3eb",
+                        "secondary-fixed-dim": "#45d8ed",
+                        "on-secondary-container": "#00444d",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0a0f14",
+                        "surface-bright": "#252E38",
+                        "on-surface-variant": "#c1c7d3",
+                        "surface-tint": "#a4c9ff",
+                        "surface-variant": "#30353c",
+                        "on-secondary": "#00363d",
+                        "on-tertiary-fixed": "#241a00",
+                        "outline": "#8b919d",
+                        "on-primary": "#00315d",
+                        "inverse-surface": "#dee3eb",
+                        "surface-container-high": "#252a31",
+                        "on-tertiary": "#3c2f00",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-container-highest": "#30353c",
+                        "primary-container": "#4d93e5",
+                        "on-primary-fixed": "#001c39",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "secondary-container": "#00bacd",
+                        "surface-container-low": "#171c22",
+                        "on-surface": "#dee3eb",
+                        "secondary-fixed": "#98f0ff",
+                        "surface-container": "#1A2129",
+                        "surface-base": "#0F141A",
+                        "tertiary-fixed": "#ffe088",
+                        "inverse-primary": "#0060ac",
+                        "on-primary-container": "#002a51",
+                        "secondary": "#45d8ed",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d4e3ff",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#001f24",
+                        "background": "#0f141a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Noto Serif"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Noto Serif"],
+                        "headline-lg-mobile": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(37, 46, 56, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface/85 backdrop-blur-xl fixed top-0 w-full z-50 bg-surface-container-low border-b border-white/10 shadow-sm flex justify-between items-center px-margin-desktop h-20 w-full md:px-margin-desktop px-margin-mobile">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight md:block hidden">PharmaROI Insight</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight md:hidden block">PharmaROI</h1>
+<nav class="hidden md:flex items-end gap-6 h-full pt-4">
+<a class="font-body-md text-body-md text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Overview</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Match Comparison</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Event Performance</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Rx Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium pb-2 hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">ROI Analysis</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-bright">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-bright">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-surface-bright border border-white/10 overflow-hidden ml-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-20">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-surface-container fixed left-0 top-20 h-[calc(100vh-80px)] w-64 bg-surface-container-high border-r border-white/5 flex flex-col py-gutter gap-4 z-40">
+<div class="px-6 pb-4 border-b border-white/5">
+<h2 class="font-label-md text-label-md text-primary mb-1 uppercase tracking-wider">Advanced Filters</h2>
+<p class="font-body-md text-sm text-on-surface-variant">Pharma Analytics Suite</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-2 overflow-y-auto">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright rounded-lg hover:text-primary transition-all scale-95 active:scale-90 text-left">
+<span class="material-symbols-outlined text-sm">public</span>
+<span class="font-label-md text-label-md">Region</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container rounded-lg transition-all scale-95 active:scale-90 text-left font-bold">
+<span class="material-symbols-outlined text-sm">event_note</span>
+<span class="font-label-md text-label-md">Event Type</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright rounded-lg hover:text-primary transition-all scale-95 active:scale-90 text-left">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-label-md text-label-md">Time Period</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright rounded-lg hover:text-primary transition-all scale-95 active:scale-90 text-left">
+<span class="material-symbols-outlined text-sm">record_voice_over</span>
+<span class="font-label-md text-label-md">Speaker</span>
+</button>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-2 mb-4 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+                    Apply Filters
+                </button>
+</div>
+<div class="px-4 pt-4 border-t border-white/5 space-y-2">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright rounded-lg hover:text-primary transition-all scale-95 active:scale-90 text-left">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="font-label-md text-label-md">Export Report</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright rounded-lg hover:text-primary transition-all scale-95 active:scale-90 text-left">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<span class="font-label-md text-label-md">Archive</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop bg-surface-base relative overflow-hidden">
+<!-- Ambient Background Elements -->
+<div class="absolute top-0 right-0 w-[800px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[500px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="max-w-container-max mx-auto space-y-gutter">
+<!-- Page Header -->
+<header class="mb-12">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Event Performance</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">ROI Analysis &amp; Impact Trajectory</p>
+</header>
+<!-- Metric Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Net Incremental Rx -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">trending_up</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">Net Incremental Rx</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">14,285</span>
+<span class="font-body-md text-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> 12.4%
+                            </span>
+</div>
+</div>
+<!-- P-Value -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-tertiary">analytics</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">P-Value Significance</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">0.003</span>
+<span class="font-label-md text-xs text-archival-gold bg-archival-gold/10 px-2 py-0.5 rounded border border-archival-gold/20">
+                                Highly Significant
+                            </span>
+</div>
+</div>
+<!-- Cost per Incr. Rx -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-accent-teal">attach_money</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">Cost per Incr. Rx</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">$142.50</span>
+<span class="font-body-md text-sm text-on-surface-variant">vs $165 avg</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Incremental Rx Lift Trajectory (Span 2 cols) -->
+<div class="lg:col-span-2 glass-panel rounded-xl p-6 flex flex-col min-h-[400px]">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-lg text-2xl text-on-surface">Incremental Rx Lift Trajectory</h3>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">Pre vs Post Event Performance Curve</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="flex-1 bg-surface-container/30 rounded-lg border border-white/5 relative overflow-hidden flex items-end p-4 bg-grid-pattern">
+<!-- Simulated Scatter/Line Plot Elements -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Trend Line -->
+<path class="text-primary/50" d="M 0,80 Q 25,75 50,50 T 100,20" fill="none" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.5"></path>
+<!-- Actual Data Curve -->
+<path class="text-secondary" d="M 0,85 C 20,80 30,70 50,45 S 80,25 100,15" fill="none" filter="drop-shadow(0 0 4px rgba(69, 216, 237, 0.4))" stroke="currentColor" stroke-width="1.5"></path>
+<!-- Scatter Points -->
+<circle class="fill-primary" cx="10" cy="82" r="1"></circle>
+<circle class="fill-secondary" cx="20" cy="78" r="1.5"></circle>
+<circle class="fill-primary" cx="35" cy="65" r="1"></circle>
+<circle class="fill-secondary" cx="45" cy="55" r="2"></circle>
+<circle class="fill-primary" cx="55" cy="40" r="1.5"></circle>
+<circle class="fill-archival-gold shadow-lg" cx="70" cy="30" filter="drop-shadow(0 0 2px rgba(212, 175, 55, 0.8))" r="2.5"></circle>
+<circle class="fill-primary" cx="85" cy="22" r="1"></circle>
+<circle class="fill-secondary" cx="95" cy="18" r="1.5"></circle>
+</svg>
+<!-- X/Y Axis Labels -->
+<div class="absolute bottom-2 left-4 text-[10px] text-on-surface-variant font-label-md">Time (Weeks)</div>
+<div class="absolute top-4 left-2 -rotate-90 origin-top-left text-[10px] text-on-surface-variant font-label-md">Rx Volume Lift</div>
+</div>
+</div>
+<!-- Speaker Efficacy Callout -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between bg-gradient-to-br from-surface-bright/50 to-surface-container/50 border-t border-t-archival-gold/20">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-archival-gold">workspace_premium</span>
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Speaker Efficacy</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6">Top performing KOLs are driving significant prescriptive behavioral shifts post-engagement.</p>
+</div>
+<div class="text-center py-8 relative">
+<div class="absolute inset-0 bg-archival-gold/5 blur-2xl rounded-full"></div>
+<span class="font-display-lg text-6xl text-archival-gold relative z-10 drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">22%</span>
+<p class="font-label-md text-label-md text-on-surface mt-2 relative z-10">Average Rx Lift</p>
+<p class="font-body-md text-sm text-on-surface-variant mt-1 relative z-10">Among Tier 1 Speakers</p>
+</div>
+<button class="mt-auto w-full py-2 bg-transparent border border-outline-variant text-primary rounded-lg font-label-md text-label-md hover:bg-surface-bright transition-colors">
+                            View Speaker Roster
+                        </button>
+</div>
+<!-- Post-Period Volume Dispersion (Span 3 cols) -->
+<div class="lg:col-span-3 glass-panel rounded-xl p-6 min-h-[300px]">
+<h3 class="font-headline-lg text-2xl text-on-surface mb-6">Post-Period Volume Dispersion</h3>
+<div class="h-[200px] w-full relative flex items-end">
+<!-- Simulated Heatmap/Dispersion Chart -->
+<div class="absolute inset-0 flex justify-between items-end gap-1 px-4 pb-6 pt-2">
+<!-- Abstract Bars/Points representing dispersion -->
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-1/12 h-[20%] bg-primary/20 rounded-t-sm hover:bg-primary/40 transition-colors"></div>
+<div class="w-1/12 h-[35%] bg-primary/30 rounded-t-sm hover:bg-primary/50 transition-colors relative"><div class="absolute -top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></div></div>
+<div class="w-1/12 h-[60%] bg-primary/40 rounded-t-sm hover:bg-primary/60 transition-colors relative"><div class="absolute -top-4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></div><div class="absolute top-4 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-white/50"></div></div>
+<div class="w-1/12 h-[85%] bg-primary/60 rounded-t-sm hover:bg-primary/80 transition-colors relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent-teal shadow-[0_0_8px_rgba(38,198,218,0.6)]"></div></div>
+<div class="w-1/12 h-[100%] bg-gradient-to-t from-primary/40 to-secondary/60 rounded-t-sm relative"><div class="absolute -top-4 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-archival-gold shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div></div>
+<div class="w-1/12 h-[75%] bg-primary/50 rounded-t-sm hover:bg-primary/70 transition-colors relative"><div class="absolute -top-3 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></div></div>
+<div class="w-1/12 h-[45%] bg-primary/30 rounded-t-sm hover:bg-primary/50 transition-colors"></div>
+<div class="w-1/12 h-[25%] bg-primary/20 rounded-t-sm hover:bg-primary/40 transition-colors"></div>
+</div>
+</div>
+<!-- Baseline -->
+<div class="absolute bottom-6 left-0 w-full h-[1px] bg-outline-variant/50"></div>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 w-full flex justify-between text-[10px] text-on-surface-variant font-label-md px-4">
+<span>Low Volume</span>
+<span>Median</span>
+<span>High Volume Outliers</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
