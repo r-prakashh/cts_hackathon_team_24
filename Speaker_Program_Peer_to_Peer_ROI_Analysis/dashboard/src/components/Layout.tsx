@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { TopNav } from "./TopNav";
 import { SideNav } from "./SideNav";
 import { Icon } from "./Icon";
+import { ChatWidget } from "./ChatWidget";
 
 export type LayoutContext = { search: string };
 
@@ -31,6 +32,8 @@ export function Layout() {
           </div>
         </div>
       </main>
+
+      <ChatWidget />
     </div>
   );
 }

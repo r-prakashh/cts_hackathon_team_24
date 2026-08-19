@@ -72,59 +72,69 @@
 }
 
 /* Light theme — explicit opt-in via [data-theme="light"] on <html>. Dark theme
-   (defined in @theme above) stays the default and is untouched. */
+   (defined in @theme above) stays the default and is untouched.
+   Palette references a clean SaaS-analytics look (white cards on a soft
+   neutral canvas, one confident violet accent, thin hairline borders,
+   soft elevation) rather than a tinted-navy surface stack. */
 :root[data-theme="light"] {
-  --color-background: #ffffff;
+  --color-background: #f7f7fb;
   --color-surface: #ffffff;
-  --color-surface-base: #ffffff;
-  --color-surface-dim: #ffffff;
-  --color-surface-bright: #eef3f7;
+  --color-surface-base: #f7f7fb;
+  --color-surface-dim: #f1f1f6;
+  --color-surface-bright: #f4f4f8;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f7fafc;
-  --color-surface-container: #f0f4f8;
-  --color-surface-container-high: #e4ebf1;
-  --color-surface-container-highest: #d6e1ea;
-  --color-surface-variant: #e4ebf1;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-high: #f2f2f7;
+  --color-surface-container-highest: #e6e6ee;
+  --color-surface-variant: #f0f0f5;
 
-  --color-on-background: #16232b;
-  --color-on-surface: #16232b;
-  --color-on-surface-variant: #4f6270;
-  --color-outline: #87a4b5;
-  --color-outline-variant: #d3dee6;
+  --color-on-background: #14151a;
+  --color-on-surface: #14151a;
+  --color-on-surface-variant: #6b6d78;
+  --color-outline: #c6c7d1;
+  --color-outline-variant: #e4e4ea;
 
-  --color-primary: #25435d;
+  --color-primary: #6d28d9;
   --color-on-primary: #ffffff;
-  --color-primary-container: #4c6c81;
+  --color-primary-container: #7c3aed;
   --color-on-primary-container: #ffffff;
 
-  --color-secondary: #11586b;
+  --color-secondary: #0d9488;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #59acb7;
-  --color-on-secondary-container: #06333d;
+  --color-secondary-container: #14b8a6;
+  --color-on-secondary-container: #ffffff;
 
-  --color-tertiary: #9a6a0a;
+  --color-tertiary: #b45309;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #f3e0b8;
-  --color-on-tertiary-container: #6b4a05;
-  --color-archival-gold: #9a6a0a;
+  --color-tertiary-container: #fde8cc;
+  --color-on-tertiary-container: #7c3908;
+  --color-archival-gold: #b45309;
 
-  --color-accent-teal: #3f9aa6;
-  --color-accent-orange: #c4622e;
+  --color-accent-teal: #0d9488;
+  --color-accent-orange: #ea580c;
 
-  --color-error: #7d0018;
+  --color-error: #dc2626;
   --color-on-error: #ffffff;
-  --color-error-container: #f6d8dc;
-  --color-on-error-container: #5a0012;
-  --color-success: #11586b;
+  --color-error-container: #fde2e2;
+  --color-on-error-container: #7f1414;
+  --color-success: #0d9488;
 
-  --color-grid-line: rgba(22, 35, 43, 0.08);
-  --color-hover-overlay: rgba(22, 35, 43, 0.03);
-  --color-cursor-line: rgba(22, 35, 43, 0.15);
+  --color-grid-line: rgba(20, 21, 26, 0.07);
+  --color-hover-overlay: rgba(20, 21, 26, 0.035);
+  --color-cursor-line: rgba(20, 21, 26, 0.15);
 }
 
 :root[data-theme="light"] .glass-panel {
-  background: color-mix(in srgb, var(--color-surface-container) 85%, transparent);
-  border: 1px solid rgba(22, 35, 43, 0.08);
+  background: color-mix(in srgb, #ffffff 92%, transparent);
+  border: 1px solid rgba(20, 21, 26, 0.07);
+  box-shadow: 0 1px 2px rgba(20, 21, 26, 0.04), 0 8px 24px -12px rgba(20, 21, 26, 0.1);
+}
+
+/* Cards read as elevated white surfaces on the soft canvas, matching the
+   reference's "card on canvas" depth instead of a flat single-tone page. */
+:root[data-theme="light"] .rounded-card {
+  box-shadow: 0 1px 2px rgba(20, 21, 26, 0.03), 0 1px 3px rgba(20, 21, 26, 0.05);
 }
 
 /* Hairline overlays: the dark theme's design was built on white/N opacity
@@ -134,18 +144,18 @@
 :root[data-theme="light"] .border-white\/5,
 :root[data-theme="light"] .border-white\/10,
 :root[data-theme="light"] .hover\:border-white\/10:hover {
-  border-color: rgba(22, 35, 43, 0.1);
+  border-color: rgba(20, 21, 26, 0.08);
 }
 :root[data-theme="light"] .bg-white\/5,
 :root[data-theme="light"] .hover\:bg-white\/5:hover {
-  background-color: rgba(22, 35, 43, 0.04);
+  background-color: rgba(20, 21, 26, 0.035);
 }
 :root[data-theme="light"] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(22, 35, 43, 0.08);
+  border-color: rgba(20, 21, 26, 0.07);
 }
 :root[data-theme="light"] .from-white\/10 {
-  --tw-gradient-from: rgba(22, 35, 43, 0.08) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgba(22, 35, 43, 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: rgba(20, 21, 26, 0.07) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(20, 21, 26, 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
